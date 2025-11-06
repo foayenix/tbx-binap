@@ -34,34 +34,17 @@ final propertyAssignmentsProvider =
   return repository.getUpcomingAssignments(propertyId);
 });
 
-// User's Next Assignment Provider
-final userNextAssignmentProvider =
-    FutureProvider<BinAssignmentEntity?>((ref) async {
-  final currentUser = ref.watch(currentUserProvider);
-  final userProperties = ref.watch(userPropertiesProvider);
-
-  return await currentUser.when(
-    data: (user) async {
-      if (user == null) return null;
-
-      return await userProperties.when(
-        data: (properties) async {
-          if (properties.isEmpty) return null;
-          final propertyId = properties.first.id;
-          final repository = ref.watch(binRotaRepositoryProvider);
-          return await repository.getNextAssignment(
-            propertyId: propertyId,
-            userId: user.id,
-          );
-        },
-        loading: () => null,
-        error: (_, __) => null,
-      );
-    },
-    loading: () => null,
-    error: (_, __) => null,
-  );
-});
+// User's Next Assignment Provider (family version with parameters)
+final userNextAssignmentProvider = FutureProvider.autoDispose
+    .family<BinAssignmentEntity?, ({String propertyId, String userId})>(
+  (ref, params) async {
+    final repository = ref.watch(binRotaRepositoryProvider);
+    return await repository.getNextAssignment(
+      propertyId: params.propertyId,
+      userId: params.userId,
+    );
+  },
+);
 
 // User's Assignments Stream Provider
 final userAssignmentsProvider =

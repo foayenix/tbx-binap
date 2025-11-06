@@ -11,6 +11,10 @@ import '../features/property/presentation/widgets/main_navigation.dart';
 import '../features/property/presentation/screens/create_property_screen.dart';
 import '../features/property/presentation/screens/join_property_screen.dart';
 import '../features/auth/presentation/screens/profile_screen.dart';
+import '../features/bin_rota/presentation/screens/bin_rota_setup_screen.dart';
+import '../features/bin_rota/presentation/screens/mark_complete_screen.dart';
+import '../features/bin_rota/presentation/screens/bin_history_screen.dart';
+import '../features/bin_rota/domain/entities/bin_assignment_entity.dart';
 
 // Route names
 class Routes {
@@ -23,6 +27,9 @@ class Routes {
   static const String propertySetup = '/property-setup';
   static const String propertyJoin = '/property-join';
   static const String profile = '/profile';
+  static const String binRotaSetup = '/bin-rota-setup';
+  static const String markComplete = '/mark-complete';
+  static const String binHistory = '/bin-history';
 }
 
 // Router Provider
@@ -100,6 +107,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.profile,
         builder: (context, state) => const ProfileScreen(),
+      ),
+      GoRoute(
+        path: Routes.binRotaSetup,
+        builder: (context, state) => const BinRotaSetupScreen(),
+      ),
+      GoRoute(
+        path: Routes.markComplete,
+        builder: (context, state) {
+          final assignment = state.extra as BinAssignmentEntity;
+          return MarkCompleteScreen(assignment: assignment);
+        },
+      ),
+      GoRoute(
+        path: Routes.binHistory,
+        builder: (context, state) => const BinHistoryScreen(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

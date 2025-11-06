@@ -7,6 +7,7 @@ import '../../../../shared/widgets/custom_card.dart';
 import '../../../../shared/widgets/empty_state.dart';
 import '../../../../shared/widgets/loading_indicator.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
+import '../../../bin_rota/presentation/widgets/next_bin_day_card.dart';
 import '../providers/property_providers.dart';
 import '../widgets/property_selector.dart';
 import '../widgets/quick_action_card.dart';
@@ -75,6 +76,11 @@ class DashboardScreen extends ConsumerWidget {
 
                       // Current property info
                       _CurrentPropertyCard(property: property),
+                      const SizedBox(height: 16),
+
+                      // Next bin day card
+                      const NextBinDayCard(),
+
                       const SizedBox(height: 24),
 
                       // Quick stats
