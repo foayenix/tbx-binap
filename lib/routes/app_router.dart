@@ -7,7 +7,7 @@ import '../features/auth/presentation/screens/signup_screen.dart';
 import '../features/auth/presentation/screens/password_reset_screen.dart';
 import '../features/auth/presentation/screens/role_selection_screen.dart';
 import '../features/auth/presentation/screens/splash_screen.dart';
-import '../features/property/presentation/screens/home_screen.dart';
+import '../features/property/presentation/widgets/main_navigation.dart';
 import '../features/property/presentation/screens/create_property_screen.dart';
 import '../features/property/presentation/screens/join_property_screen.dart';
 import '../features/auth/presentation/screens/profile_screen.dart';
@@ -87,7 +87,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: Routes.home,
-        builder: (context, state) => const HomeScreen(),
+        builder: (context, state) => const MainNavigationScreen(),
       ),
       GoRoute(
         path: Routes.propertySetup,
