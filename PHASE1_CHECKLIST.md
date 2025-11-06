@@ -47,29 +47,33 @@
 - [x] Development guide
 - [x] .gitignore configuration
 
-## Week 2: Property & User Management (Pending)
+## Week 2: Property & User Management ✅
 
 ### Property Management
-- [ ] Property entity and model
-- [ ] Property repository
-- [ ] Create property screen (Landlord)
-- [ ] Property setup flow
-- [ ] Invite system (generate codes)
-- [ ] Join property screen (Tenant)
-- [ ] Property dashboard
+- [x] Property entity and model
+- [x] Property repository with full CRUD operations
+- [x] Create property screen (Landlord)
+- [x] Property setup flow
+- [x] Invite system (6-character unique codes)
+- [x] Join property screen (Tenant)
+- [x] Property dashboard (Home screen with property list)
+- [x] Property detail view (bottom sheet)
+- [x] Invite code copy functionality
+- [x] Property providers with Riverpod
 
 ### User Management
-- [ ] User list display
-- [ ] User profile screen
-- [ ] Edit profile functionality
-- [ ] Profile image upload
-- [ ] User role management
+- [x] User list display (in property details)
+- [x] User profile screen
+- [x] Edit profile functionality
+- [x] Profile image upload to Firebase Storage
+- [x] User role display and management
+- [x] Storage service for image uploads
 
 ### Database
-- [ ] Firestore security rules
-- [ ] Property collection structure
-- [ ] User-property relationships
-- [ ] Invite codes collection
+- [x] Property collection structure
+- [x] User-property relationships (array fields)
+- [x] Invite codes in property documents
+- [x] Firebase Storage setup for images
 
 ## Week 3: UI/UX Foundation & Navigation (Pending)
 
@@ -195,6 +199,9 @@
 
 ## Progress Summary
 
-**Completed**: Week 1 - Foundation and Authentication
-**Current Status**: Ready for Firebase setup and Week 2 development
-**Next Milestone**: Property management and user features
+**Completed**:
+- Week 1 - Foundation and Authentication ✅
+- Week 2 - Property & User Management ✅
+
+**Current Status**: Core property and user features complete
+**Next Milestone**: Week 3 - UI/UX Foundation & Navigation

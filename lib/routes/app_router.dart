@@ -7,6 +7,10 @@ import '../features/auth/presentation/screens/signup_screen.dart';
 import '../features/auth/presentation/screens/password_reset_screen.dart';
 import '../features/auth/presentation/screens/role_selection_screen.dart';
 import '../features/auth/presentation/screens/splash_screen.dart';
+import '../features/property/presentation/screens/home_screen.dart';
+import '../features/property/presentation/screens/create_property_screen.dart';
+import '../features/property/presentation/screens/join_property_screen.dart';
+import '../features/auth/presentation/screens/profile_screen.dart';
 
 // Route names
 class Routes {
@@ -18,6 +22,7 @@ class Routes {
   static const String home = '/home';
   static const String propertySetup = '/property-setup';
   static const String propertyJoin = '/property-join';
+  static const String profile = '/profile';
 }
 
 // Router Provider
@@ -82,11 +87,19 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: Routes.home,
-        builder: (context, state) => const Scaffold(
-          body: Center(
-            child: Text('Home Screen - To be implemented'),
-          ),
-        ),
+        builder: (context, state) => const HomeScreen(),
+      ),
+      GoRoute(
+        path: Routes.propertySetup,
+        builder: (context, state) => const CreatePropertyScreen(),
+      ),
+      GoRoute(
+        path: Routes.propertyJoin,
+        builder: (context, state) => const JoinPropertyScreen(),
+      ),
+      GoRoute(
+        path: Routes.profile,
+        builder: (context, state) => const ProfileScreen(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(
