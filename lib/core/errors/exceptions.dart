@@ -94,7 +94,7 @@ class StorageException extends AppException {
       case 'unauthenticated':
         return const StorageException('User is not authenticated.');
       default:
-        return StorageException('Storage error: $code', code);
+        return StorageException('Storage error: $code');
     }
   }
 }
@@ -121,7 +121,7 @@ class FirestoreException extends AppException {
       case 'unauthenticated':
         return const FirestoreException('User not authenticated.');
       default:
-        return FirestoreException('Database error: $code', code);
+        return FirestoreException('Database error: $code');
     }
   }
 }

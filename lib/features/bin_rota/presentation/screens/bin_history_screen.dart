@@ -36,8 +36,8 @@ class BinHistoryScreen extends ConsumerWidget {
           if (properties.isEmpty) {
             return const EmptyState(
               icon: Icons.home_outlined,
-              message: 'No property found',
-              description: 'Join a property to see bin history',
+              title: 'No property found',
+              message: 'Join a property to see bin history',
             );
           }
 
@@ -55,8 +55,8 @@ class BinHistoryScreen extends ConsumerWidget {
               if (completedAssignments.isEmpty) {
                 return const EmptyState(
                   icon: Icons.history,
-                  message: 'No History Yet',
-                  description: 'Completed bin duties will appear here',
+                  title: 'No History Yet',
+                  message: 'Completed bin duties will appear here',
                 );
               }
 

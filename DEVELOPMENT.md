@@ -6,8 +6,7 @@ This document provides information for developers working on the HouseMate app.
 
 ### Prerequisites
 
-- Flutter SDK (>=3.0.0)
-- Dart SDK (>=3.0.0)
+- Flutter SDK 3.50 or newer (tested with 3.50.4)
 - Android Studio or Xcode (for mobile development)
 - VS Code or Android Studio (recommended IDEs)
 - Git

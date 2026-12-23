@@ -81,8 +81,8 @@ class BinRotaScreen extends ConsumerWidget {
           if (properties.isEmpty) {
             return const EmptyState(
               icon: Icons.home_outlined,
-              message: 'No property found',
-              description: 'Join a property to see bin rota',
+              title: 'No property found',
+              message: 'Join a property to see bin rota',
             );
           }
 
@@ -152,8 +152,8 @@ class BinRotaScreen extends ConsumerWidget {
                   if (assignments.isEmpty) {
                     return const EmptyState(
                       icon: Icons.delete_outline,
-                      message: 'No assignments yet',
-                      description: 'Assignments will appear here',
+                      title: 'No assignments yet',
+                      message: 'Assignments will appear here',
                     );
                   }
 
@@ -269,10 +269,10 @@ class BinRotaScreen extends ConsumerWidget {
                             child: Consumer(
                               builder: (context, ref, child) {
                                 final nextAssignmentAsync = ref.watch(
-                                  userNextAssignmentProvider(
+                                  userNextAssignmentProvider((
                                     propertyId: property.id,
                                     userId: currentUser.id,
-                                  ),
+                                  )),
                                 );
 
                                 return nextAssignmentAsync.when(

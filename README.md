@@ -46,7 +46,7 @@ lib/
 
 ### Prerequisites
 
-- Flutter SDK (>=3.0.0)
+- Flutter SDK 3.50 or newer (tested with 3.50.4)
 - Firebase account
 - iOS development: Xcode and CocoaPods
 - Android development: Android Studio
@@ -62,6 +62,11 @@ cd housemate
 2. Install dependencies
 ```bash
 flutter pub get
+```
+
+The iOS folder is not in this repository. To build for iOS, create it first (first time only):
+```bash
+flutter create --platforms=ios .
 ```
 
 3. Configure Firebase

@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import '../../../../core/utils/image_helper.dart';
+import '../../../../core/utils/image_helpers.dart';
 import '../../../../shared/widgets/custom_button.dart';
 import '../../../../shared/widgets/custom_text_field.dart';
 import '../../domain/entities/bin_assignment_entity.dart';
@@ -35,7 +35,9 @@ class _MarkCompleteScreenState extends ConsumerState<MarkCompleteScreen> {
 
   Future<void> _pickImage(ImageSource source) async {
     try {
-      final pickedFile = await ImageHelper.pickImage(source: source);
+      final pickedFile = source == ImageSource.camera
+          ? await ImageHelpers.pickImageFromCamera()
+          : await ImageHelpers.pickImageFromGallery();
       if (pickedFile != null) {
         setState(() {
           _imageFile = pickedFile;

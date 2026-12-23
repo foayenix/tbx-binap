@@ -71,10 +71,10 @@ class NextBinDayCard extends ConsumerWidget {
             }
 
             final nextAssignmentAsync = ref.watch(
-              userNextAssignmentProvider(
+              userNextAssignmentProvider((
                 propertyId: property.id,
                 userId: currentUser.id,
-              ),
+              )),
             );
 
             return nextAssignmentAsync.when(

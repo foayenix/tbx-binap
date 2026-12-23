@@ -230,7 +230,7 @@ You should see Firebase initialization logs in the console.
 ### Issue: Build errors on Android
 - Run `flutter clean`
 - Delete `android/app/google-services.json` and re-run `flutterfire configure`
-- Ensure minimum SDK version is 21 in `android/app/build.gradle`
+- Ensure minimum SDK version is 21 in `android/app/build.gradle.kts`
 
 ### Issue: Build errors on iOS
 - Run `cd ios && pod install && cd ..`
